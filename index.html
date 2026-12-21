@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<title>Bogor Kemana — Wisata Bogor: Cafe View Gunung, Curug, Kuliner & Tempat Santai</title>
+<meta name="description" content="Bingung liburan ke Bogor mau ke mana? Bogor Kemana mengumpulkan 135 tempat wisata Bogor: cafe view gunung, curug, wisata keluarga, kuliner, dan tempat santai. Lihat foto aslinya, ketuk Ke Lokasi, Google Maps menunjukkan arahnya.">
+<link rel="preload" as="image" href="assets/hero-curug.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ea; --surface:#fbfcfa; --ink:#17352a; --muted:#5c7267;
+  --forest:#14342b; --forest2:#1d4a3a; --moss:#3e7a5c; --sage:#dce8dc;
+  --gold:#b98f4e; --gold-soft:#f0e4cd; --line:#d8e2d5;
+  --shadow:0 18px 40px rgba(20,52,43,.14); --radius:22px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1d16;--surface:#122a20;--ink:#e8f1e9;--muted:#a7bfae;--forest:#0e2a20;--forest2:#174233;--moss:#6fae8b;--sage:#1b3a2c;--gold:#d3ab67;--gold-soft:#2c2a1c;--line:#244434;--shadow:0 18px 40px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,a,input{touch-action:manipulation}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* HERO */
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--forest)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,32,24,.34) 0%,rgba(10,32,24,.08) 38%,rgba(10,32,24,.72) 78%,rgba(10,32,24,.92) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:44px}
+.hero .kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:#e9d9b8;margin:0 0 14px}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(3rem,9vw,6.2rem);line-height:.98;margin:0 0 16px;max-width:12ch}
+.hero h1 em{font-style:italic;color:#cfe6d2}
+.hero p.lead{max-width:56ch;font-size:clamp(1rem,2.4vw,1.18rem);color:#eef5ee;margin:0 0 28px}
+.hero-cap{position:absolute;z-index:2;right:20px;bottom:16px;font-size:.72rem;color:rgba(255,255,255,.75)}
+.searchbar{display:flex;gap:10px;max-width:640px;background:rgba(251,252,250,.97);border-radius:999px;padding:6px;box-shadow:var(--shadow)}
+.searchbar input{flex:1;min-width:0;border:0;background:transparent;padding:10px 16px;font-size:1rem;color:#17352a;outline:none}
+.searchbar button{border:0;border-radius:999px;background:var(--forest);color:#fff;font-weight:700;padding:10px 22px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:24px;font-size:.9rem;color:#dcebe0}
+.hero-stats b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:#fff;margin-right:6px}
+/* FILTER */
+.filters{background:var(--bg);border-bottom:1px solid var(--line)}
+.filters .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:16px;padding-bottom:16px}
+.chip{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:122px;min-width:0;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:20px;padding:14px 6px 12px;font-weight:700;font-size:.9rem;line-height:1.2;text-align:center;box-shadow:0 4px 14px rgba(20,52,43,.08);transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .15s}
+.chip-label{min-height:2.5em;display:flex;align-items:center;justify-content:center;overflow-wrap:break-word}
+.chip:hover{border-color:var(--moss)}
+.chip:active{transform:scale(.97)}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip-ico{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--sage);color:var(--forest2);display:grid;place-items:center}
+.chip-ico svg{width:29px;height:29px}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--forest2),var(--forest));border-color:var(--forest);color:#fff;box-shadow:0 10px 22px rgba(20,52,43,.32)}
+.chip[aria-pressed="true"] .chip-ico{background:var(--gold);color:#17352a}
+@media (prefers-color-scheme:dark){.chip-ico{color:#bfe0cb}.chip .n{color:#e9d9b8}}
+.chip .n{flex:0 0 auto;background:var(--gold-soft);color:var(--forest2);font-weight:800;font-size:.8rem;line-height:1;padding:5px 9px;border-radius:999px}
+.chip[aria-pressed="true"] .n{background:rgba(255,255,255,.2);color:#fff}
+/* SECTION */
+section.block{padding:52px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:52ch}
+#resultInfo{font-weight:700;color:var(--moss);white-space:nowrap}
+/* GRID + CARD */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{min-height:82svh}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,outline-color .25s;outline:3px solid transparent;outline-offset:3px;content-visibility:auto;contain-intrinsic-size:auto 560px}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card.flash{outline-color:var(--gold)}
+.card .photo{position:relative;display:block;width:100%;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;aspect-ratio:4/3;overflow:hidden;background:var(--sage)}
+.card .photo:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.name-btn{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:0}
+.name-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.card .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .photo img{transform:scale(1.045)}
+.badge{position:absolute;left:14px;top:14px;background:rgba(14,42,32,.82);color:#f2e8d2;backdrop-filter:blur(6px);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.num{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(251,252,250,.92);color:var(--forest);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.go-hint{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:6px;background:rgba(251,252,250,.96);color:var(--forest);font-weight:800;font-size:.88rem;padding:9px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(10,32,24,.28);opacity:0;transform:translateY(6px);transition:all .25s}
+.go-hint svg{width:17px;height:17px;flex:0 0 auto}
+.card:hover .go-hint,.card:focus-within .go-hint{opacity:1;transform:none}
+@media(hover:none){.go-hint{opacity:1;transform:none}}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.72rem;line-height:1.08;margin:0}
+.area{color:var(--moss);font-weight:700;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
+.blurb{color:var(--muted);margin:0;font-size:.96rem;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--muted)}
+.meta b{color:var(--ink)}
+.card-actions{display:flex;gap:12px;margin-top:14px}
+.btn-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1.02rem;line-height:1.25;text-align:center;border-radius:16px;padding:12px 18px;min-height:58px;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s}
+.btn-go{flex:1;background:linear-gradient(135deg,var(--forest2),var(--forest));border:2px solid var(--forest);color:#fff;text-decoration:none;box-shadow:0 10px 20px rgba(20,52,43,.3)}
+.btn-go:hover{box-shadow:0 12px 24px rgba(20,52,43,.38)}
+.btn-go:active{transform:scale(.98)}
+.btn-go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-ico{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.btn-ico svg{width:21px;height:21px}
+.btn-go .btn-ico{background:var(--gold);color:#17352a}
+.dlg-body .btn-go{display:flex;width:100%;min-height:62px;font-size:1.08rem}
+.more-wrap{text-align:center;margin-top:28px}
+#moreBtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;border-radius:999px;padding:13px 28px;min-height:52px;box-shadow:var(--shadow)}
+#moreBtn:hover{border-color:var(--moss)}
+.empty{display:none;text-align:center;padding:64px 20px;color:var(--muted)}
+.empty h3{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--ink);margin:0 0 8px}
+.empty button{margin-top:16px;border:0;background:var(--forest);color:#fff;font-weight:700;border-radius:999px;padding:12px 24px}
+/* MAP */
+.map-shell{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+#map{height:520px;width:100%}
+@media(max-width:560px){#map{height:400px}}
+#mapFallback{display:none;width:100%;height:auto}
+.map-note{padding:14px 20px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.map-note a{color:var(--moss)}
+.pin{width:30px;height:30px;font-size:.72rem;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--forest);color:#fff;display:grid;place-items:center;font:700 .7rem "Plus Jakarta Sans",sans-serif;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer}
+.pin>*{transform:rotate(45deg)}
+.pin--on{background:var(--gold);color:#fff;width:36px;height:36px;font-size:.95rem}
+/* MODAL */
+dialog{border:0;border-radius:26px;padding:0;max-width:min(680px,calc(100vw - 32px));width:100%;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(8,26,19,.62);backdrop-filter:blur(4px)}
+.dlg-photo{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.dlg-body{padding:26px 28px 30px}
+.dlg-body h3{font-family:"Cormorant Garamond",serif;font-size:2.3rem;line-height:1.05;margin:4px 0 8px}
+.dlg-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,252,250,.94);color:var(--forest);font-size:1.15rem;font-weight:800}
+.dlg-wrap{position:relative}
+footer{margin-top:70px;background:var(--forest);color:#cfe0d2;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .big{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,5vw,2.8rem);color:#fff;line-height:1.1;margin:0 0 12px;max-width:22ch}
+footer p{max-width:62ch;margin:0 0 8px;font-size:.94rem}
+
+/* ===== VERSI HANDPHONE (mobile-first, tampilan aplikasi) ===== */
+body{background:#0d2b20;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (prefers-color-scheme:light){body{background:linear-gradient(160deg,#123528,#0d2b20 55%,#081f17)}}
+.hero,.filters,main.wrap,footer{max-width:480px;margin-left:auto;margin-right:auto;width:100%}
+main.wrap{background:var(--bg);padding:0 16px 8px;box-shadow:0 0 60px rgba(0,0,0,.35)}
+.hero{box-shadow:0 0 60px rgba(0,0,0,.35);min-height:66svh}
+.hero .wrap{padding:0 20px}
+.hero .wrap.hero-inner{padding-top:64px;padding-bottom:58px}
+.hero h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+.hero p.lead{font-size:1rem}
+.searchbar{max-width:none}
+.searchbar input{font-size:16px;padding:12px 14px}
+.searchbar button{padding:12px 20px;min-height:48px}
+.hero-stats{gap:8px 20px;font-size:.85rem}
+.hero-stats b{font-size:1.3rem}
+.filters{box-shadow:0 10px 24px rgba(13,43,32,.12)}
+.filters .wrap{padding:16px;gap:10px}
+section.block{scroll-margin-top:12px}
+.chip{min-height:122px;padding:14px 6px 12px;font-size:.9rem}
+section.block{padding:36px 0 4px}
+.sec-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:20px}
+.sec-head h2{font-size:2.1rem}
+.grid{grid-template-columns:1fr;gap:22px}
+.card .photo{aspect-ratio:16/10}
+.card h3{font-size:1.65rem}
+.card-actions{flex-direction:column;gap:12px}
+.btn-go{width:100%;border-radius:16px;padding:12px 16px}
+.btn-go{min-height:64px;font-size:1.08rem}
+.go-hint{opacity:1;transform:none}
+#map{height:380px}
+dialog{max-width:min(480px,100vw);width:100%;margin:auto auto 0;border-radius:26px 26px 0 0;max-height:92svh;overflow:hidden}
+.dlg-wrap{display:flex;flex-direction:column;max-height:92svh}
+.dlg-body{overflow-y:auto}
+footer{margin-top:36px;padding:38px 0 30px;box-shadow:0 0 60px rgba(0,0,0,.35)}
+footer .wrap{padding:0 20px}
+/* navigasi bawah ala aplikasi HP */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:50;width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tabbar button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:700;padding:6px 2px;border-radius:14px;min-height:52px}
+.tabbar button svg{width:23px;height:23px}
+.tabbar button[aria-current="true"]{color:var(--forest);background:var(--sage)}
+@media (prefers-color-scheme:dark){.tabbar button[aria-current="true"]{color:#eaf4ec}}
+</style>
+<link rel="canonical" href="https://whaledons.github.io/bogor-kemana/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bogor Kemana">
+<meta property="og:title" content="Bogor Kemana — Bingung mau ke mana? Bogor aja.">
+<meta property="og:description" content="Bingung liburan ke Bogor mau ke mana? Bogor Kemana mengumpulkan 135 tempat wisata Bogor: cafe view gunung, curug, wisata keluarga, kuliner, dan tempat santai. Lihat foto aslinya, ketuk Ke Lokasi, Google Maps menunjukkan arahnya.">
+<meta property="og:url" content="https://whaledons.github.io/bogor-kemana/">
+<meta property="og:image" content="https://whaledons.github.io/bogor-kemana/assets/hero-curug.webp">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bogor Kemana — Wisata Bogor">
+<meta name="twitter:description" content="Bingung liburan ke Bogor mau ke mana? Bogor Kemana mengumpulkan 135 tempat wisata Bogor: cafe view gunung, curug, wisata keluarga, kuliner, dan tempat santai. Lihat foto aslinya, ketuk Ke Lokasi, Google Maps menunjukkan arahnya.">
+<meta name="twitter:image" content="https://whaledons.github.io/bogor-kemana/assets/hero-curug.webp">
+<meta name="theme-color" content="#1b4332">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Bogor Kemana", "url": "https://whaledons.github.io/bogor-kemana/", "inLanguage": "id-ID", "description": "Bingung liburan ke Bogor mau ke mana? Bogor Kemana mengumpulkan 135 tempat wisata Bogor: cafe view gunung, curug, wisata keluarga, kuliner, dan tempat santai. Lihat foto aslinya, ketuk Ke Lokasi, Google Maps menunjukkan arahnya."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "135 Tempat Wisata Bogor — Bogor Kemana", "numberOfItems": 135, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kebun Raya Bogor"}, {"@type": "ListItem", "position": 2, "name": "Jatuh Hati Cafe & Resto"}, {"@type": "ListItem", "position": 3, "name": "Curug Bidadari"}, {"@type": "ListItem", "position": 4, "name": "Taman Safari Indonesia"}, {"@type": "ListItem", "position": 5, "name": "Soto Kuning Pak M. Yusuf"}, {"@type": "ListItem", "position": 6, "name": "Kebun Teh Gunung Mas"}, {"@type": "ListItem", "position": 7, "name": "Pasir Angin PAS"}, {"@type": "ListItem", "position": 8, "name": "Curug Leuwi Hejo"}, {"@type": "ListItem", "position": 9, "name": "JungleLand Sentul"}, {"@type": "ListItem", "position": 10, "name": "Gurih 7"}, {"@type": "ListItem", "position": 11, "name": "Telaga Warna"}, {"@type": "ListItem", "position": 12, "name": "Kopi Nako Kebon Jati"}, {"@type": "ListItem", "position": 13, "name": "Curug Cilember"}, {"@type": "ListItem", "position": 14, "name": "Cimory Dairyland"}, {"@type": "ListItem", "position": 15, "name": "De' Leuit"}, {"@type": "ListItem", "position": 16, "name": "Situ Gede"}, {"@type": "ListItem", "position": 17, "name": "Kopi Daong"}, {"@type": "ListItem", "position": 18, "name": "Leuwi Lieuk"}, {"@type": "ListItem", "position": 19, "name": "Nicole's River Park"}, {"@type": "ListItem", "position": 20, "name": "Bumi Aki"}, {"@type": "ListItem", "position": 21, "name": "Villa Khayangan"}, {"@type": "ListItem", "position": 22, "name": "Ngopi di Sawah"}, {"@type": "ListItem", "position": 23, "name": "Curug Cigamea"}, {"@type": "ListItem", "position": 24, "name": "The Jungle Waterpark"}, {"@type": "ListItem", "position": 25, "name": "Ah Poong Sentul"}, {"@type": "ListItem", "position": 26, "name": "Wisata Alam Hambalang"}, {"@type": "ListItem", "position": 27, "name": "The Upper Clift Resort & Cafe"}, {"@type": "ListItem", "position": 28, "name": "Curug Luhur"}, {"@type": "ListItem", "position": 29, "name": "Taman Wisata Matahari"}, {"@type": "ListItem", "position": 30, "name": "Asinan Sedap Gedung Dalam"}, {"@type": "ListItem", "position": 31, "name": "Enchanting Valley"}, {"@type": "ListItem", "position": 32, "name": "Edensor Hills"}, {"@type": "ListItem", "position": 33, "name": "Curug Nangka"}, {"@type": "ListItem", "position": 34, "name": "MiniMania Taman Miniatur Dunia"}, {"@type": "ListItem", "position": 35, "name": "Cungkring Pak Jumat"}, {"@type": "ListItem", "position": 36, "name": "Kampung Budaya Sindangbarang"}, {"@type": "ListItem", "position": 37, "name": "Kopi Koneng Sentul"}, {"@type": "ListItem", "position": 38, "name": "Curug Ngumpet"}, {"@type": "ListItem", "position": 39, "name": "Kuntum Farmfield"}, {"@type": "ListItem", "position": 40, "name": "Ngohiang Gang Aut"}, {"@type": "ListItem", "position": 41, "name": "Alun-Alun Kota Bogor"}, {"@type": "ListItem", "position": 42, "name": "Richie Garden Sentul"}, {"@type": "ListItem", "position": 43, "name": "Curug Pangeran"}, {"@type": "ListItem", "position": 44, "name": "Kebun Durian Warso Farm"}, {"@type": "ListItem", "position": 45, "name": "Warung Laksa Pak Inin"}, {"@type": "ListItem", "position": 46, "name": "Gunung Pancar"}, {"@type": "ListItem", "position": 47, "name": "Sawah Segar Sentul"}, {"@type": "ListItem", "position": 48, "name": "Curug Cikuluwung"}, {"@type": "ListItem", "position": 49, "name": "The Highland Park Resort Bogor"}, {"@type": "ListItem", "position": 50, "name": "Toge Goreng H. Gebro"}, {"@type": "ListItem", "position": 51, "name": "Bukit Ciherang Panorama Alam Jonggol"}, {"@type": "ListItem", "position": 52, "name": "Anthology Coffee and Tea"}, {"@type": "ListItem", "position": 53, "name": "Curug Pasir Reungit"}, {"@type": "ListItem", "position": 54, "name": "Marcopolo Water Adventure"}, {"@type": "ListItem", "position": 55, "name": "Es Bir Kotjok Bogor Si Abah"}, {"@type": "ListItem", "position": 56, "name": "Wisata Alam Bukit Pinus Cisalada"}, {"@type": "ListItem", "position": 57, "name": "Finch Coffee & Kitchen"}, {"@type": "ListItem", "position": 58, "name": "Curug Seribu"}, {"@type": "ListItem", "position": 59, "name": "Taman Buah Mekarsari"}, {"@type": "ListItem", "position": 60, "name": "Martabak Air Mancur"}, {"@type": "ListItem", "position": 61, "name": "Danau Summarecon Bogor"}, {"@type": "ListItem", "position": 62, "name": "De Boekit Coffee and Kitchen"}, {"@type": "ListItem", "position": 63, "name": "Curug Ratu"}, {"@type": "ListItem", "position": 64, "name": "Water Kingdom Mekarsari"}, {"@type": "ListItem", "position": 65, "name": "Roti Unyil Venus"}, {"@type": "ListItem", "position": 66, "name": "Danau Tamansari Ciapus"}, {"@type": "ListItem", "position": 67, "name": "Highlanders Cafe"}, {"@type": "ListItem", "position": 68, "name": "Curug Cipamingkis"}, {"@type": "ListItem", "position": 69, "name": "Taman Budaya Sentul City"}, {"@type": "ListItem", "position": 70, "name": "Lapis Bogor Sangkuriang"}, {"@type": "ListItem", "position": 71, "name": "Danau Situ Tunggilis"}, {"@type": "ListItem", "position": 72, "name": "Alam Koneng Cafe & Eat Hub"}, {"@type": "ListItem", "position": 73, "name": "Curug Ciherang"}, {"@type": "ListItem", "position": 74, "name": "Animalium BRIN"}, {"@type": "ListItem", "position": 75, "name": "Macaroni Panggang"}, {"@type": "ListItem", "position": 76, "name": "Wisata Alam Situ Udik"}, {"@type": "ListItem", "position": 77, "name": "KM 0 Sentul"}, {"@type": "ListItem", "position": 78, "name": "Curug Country"}, {"@type": "ListItem", "position": 79, "name": "Museum Zoologi Bogor"}, {"@type": "ListItem", "position": 80, "name": "PIA Apple Pie"}, {"@type": "ListItem", "position": 81, "name": "Museum Kepresidenan Balai Kirti"}, {"@type": "ListItem", "position": 82, "name": "Marinos Cafe Sentul"}, {"@type": "ListItem", "position": 83, "name": "Curug Panjang"}, {"@type": "ListItem", "position": 84, "name": "Melrimba Garden"}, {"@type": "ListItem", "position": 85, "name": "Soto Mie Pak Kumis"}, {"@type": "ListItem", "position": 86, "name": "Taman Hutan Kota Bogor"}, {"@type": "ListItem", "position": 87, "name": "Cafe Palemboko Sentul"}, {"@type": "ListItem", "position": 88, "name": "Curug Naga"}, {"@type": "ListItem", "position": 89, "name": "Chevilly Resort and Camp"}, {"@type": "ListItem", "position": 90, "name": "Doclang Pak Odik"}, {"@type": "ListItem", "position": 91, "name": "Hutan Pinus Pasir Koja"}, {"@type": "ListItem", "position": 92, "name": "Damar Langit"}, {"@type": "ListItem", "position": 93, "name": "Curug Cibulao"}, {"@type": "ListItem", "position": 94, "name": "Cibalung Happy Land"}, {"@type": "ListItem", "position": 95, "name": "Kampoeng Koneng Sentul"}, {"@type": "ListItem", "position": 96, "name": "Wisata Paralayang Gantolle Puncak"}, {"@type": "ListItem", "position": 97, "name": "Bavarian Haus Puncak"}, {"@type": "ListItem", "position": 98, "name": "Curug Leuwi Asih"}, {"@type": "ListItem", "position": 99, "name": "Tirta Sanita Hot Spring"}, {"@type": "ListItem", "position": 100, "name": "Kluwih Sunda Authentic"}, {"@type": "ListItem", "position": 101, "name": "Sevillage Puncak"}, {"@type": "ListItem", "position": 102, "name": "Kopi Tubing Cafe & Resto"}, {"@type": "ListItem", "position": 103, "name": "Curug Cibaliung"}, {"@type": "ListItem", "position": 104, "name": "Nirvana Valley Resort"}, {"@type": "ListItem", "position": 105, "name": "Laksa Aut Mang Wahyu"}, {"@type": "ListItem", "position": 106, "name": "Taman Khayalan"}, {"@type": "ListItem", "position": 107, "name": "Teras Gadog"}, {"@type": "ListItem", "position": 108, "name": "Curug Putri Kencana"}, {"@type": "ListItem", "position": 109, "name": "Taman Bunga Nusantara"}, {"@type": "ListItem", "position": 110, "name": "Bakso King Suryakencana"}, {"@type": "ListItem", "position": 111, "name": "Kampung Labirin"}, {"@type": "ListItem", "position": 112, "name": "Arimbi Coffee Cafe & Resto"}, {"@type": "ListItem", "position": 113, "name": "Curug Kembar"}, {"@type": "ListItem", "position": 114, "name": "Little Venice Kota Bunga"}, {"@type": "ListItem", "position": 115, "name": "Kedai Merah Roti Panas Suryakencana"}, {"@type": "ListItem", "position": 116, "name": "Taman Kolam Cinta Bogor"}, {"@type": "ListItem", "position": 117, "name": "Kanoopi Coffee and Eatery"}, {"@type": "ListItem", "position": 118, "name": "Curug Cikawah"}, {"@type": "ListItem", "position": 119, "name": "Kebun Raya Cibodas"}, {"@type": "ListItem", "position": 120, "name": "Sentra Kuliner Bogor"}, {"@type": "ListItem", "position": 121, "name": "Museum Perjuangan Bogor"}, {"@type": "ListItem", "position": 122, "name": "Kopi Nako Sentul City"}, {"@type": "ListItem", "position": 123, "name": "Curug Ciparay"}, {"@type": "ListItem", "position": 124, "name": "Telaga Kahuripan"}, {"@type": "ListItem", "position": 125, "name": "Rumah Makan Saung Kuring"}, {"@type": "ListItem", "position": 126, "name": "Pura Gunung Salak"}, {"@type": "ListItem", "position": 127, "name": "Sanubari Coffee & Eatery Puncak"}, {"@type": "ListItem", "position": 128, "name": "Curug Cibeet Kampung Arca"}, {"@type": "ListItem", "position": 129, "name": "The Ranch Puncak"}, {"@type": "ListItem", "position": 130, "name": "SundaYuk! Restoran Sunda"}, {"@type": "ListItem", "position": 131, "name": "Selasih Danau Bogor Raya"}, {"@type": "ListItem", "position": 132, "name": "Cafe Bukit Cengkeh"}, {"@type": "ListItem", "position": 133, "name": "Air Terjun Cihurang"}, {"@type": "ListItem", "position": 134, "name": "Taman Fathan Hambalang"}, {"@type": "ListItem", "position": 135, "name": "Bogor Raincake"}]}</script>
+</head>
+<body>
+<header class="hero">
+  <img class="bg" fetchpriority="high" decoding="async" width="1200" height="1305" src="assets/hero-curug.webp" alt="Curug Bidadari di Sentul, air terjun besar di tengah hutan hijau Bogor">
+  <div class="wrap hero-inner">
+    <p class="kicker">Bogor Kemana · Wisata Bogor</p>
+    <h1>Bingung mau ke mana? <em>Bogor aja.</em></h1>
+    <p class="lead">Cafe view gunung, curug jernih, wisata keluarga, kuliner khas, sampai tempat santai berpemandangan bagus — semua dikumpulkan di sini. Tinggal pilih, ketuk fotonya untuk lihat detail, lalu tekan tombol Ke Lokasi untuk arah di Google Maps.</p>
+    <form class="searchbar" id="searchForm" role="search">
+      <input id="search" type="search" placeholder="Cari: curug, Sentul, soto…" aria-label="Cari tempat wisata di Bogor" autocomplete="off">
+      <button type="submit">Cari</button>
+    </form>
+    <div class="hero-stats">
+      <span><b id="statTotal">135</b> tempat pilihan</span>
+      <span><b>5</b> kategori</span>
+      <span><b>1 klik</b> langsung ke arah lokasi</span>
+    </div>
+  </div>
+  <span class="hero-cap">Foto: Curug Bidadari, Sentul</span>
+</header>
+
+<nav class="filters" aria-label="Filter kategori wisata">
+  <div class="wrap" id="chips"></div>
+</nav>
+
+<main class="wrap">
+  <section class="block" id="daftar">
+    <div class="sec-head">
+      <div>
+        <h2>Pilih tujuanmu</h2>
+        <p>Foto-fotonya pemandangan asli tiap lokasi. Ketuk foto atau nama tempat untuk lihat detailnya, lalu tekan tombol “Ke Lokasi” — Google Maps langsung menunjukkan arahnya dari tempatmu.</p>
+      </div>
+      <span id="resultInfo" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button id="moreBtn" type="button" hidden>Tampilkan lebih banyak</button></div>
+    <div class="empty" id="empty">
+      <h3>Belum ketemu…</h3>
+      <p>Tidak ada tempat yang cocok dengan pencarianmu. Coba kata lain, misalnya “Puncak”, “curug”, atau “kopi”.</p>
+      <button id="resetBtn" type="button">Tampilkan semua tempat</button>
+    </div>
+  </section>
+
+  <section class="block" id="peta">
+    <div class="sec-head">
+      <div>
+        <h2>Peta wisata Bogor</h2>
+        <p id="mapDesc">Nomor pin di peta sama dengan nomor di tiap kartu. Klik pin-nya untuk melompat ke tempatnya.</p>
+      </div>
+    </div>
+    <div class="map-shell">
+      <div id="map" aria-label="Peta interaktif wisata Bogor"></div>
+      <img id="mapFallback" data-src="assets/peta-bogor.webp" width="960" height="538" alt="Peta Bogor dengan pin lokasi 135 tempat wisata">
+      <div class="map-note">
+        <span>Sebaran dari Kota Bogor, Sentul, Puncak, sampai kaki Gunung Salak.</span>
+        <span id="mapCredit" hidden><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Selamat jalan-jalan, jangan lupa bawa payung — ini Bogor.</p>
+    <p>Jam buka bisa berubah sewaktu-waktu, apalagi di hari libur. Cek lagi sebelum berangkat, dan untuk kawasan Puncak perhatikan jadwal buka-tutup jalur serta ganjil-genap di akhir pekan.</p>
+    <p>Tombol “Ke Lokasi” membuka Google Maps untuk arah perjalanan dari lokasimu saat ini.</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Navigasi utama">
+  <button type="button" data-tab="beranda" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Beranda</button>
+  <button type="button" data-tab="jelajah" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Jelajah</button>
+  <button type="button" data-tab="peta" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Peta</button>
+  <button type="button" data-tab="cari" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Cari</button>
+</nav>
+<dialog id="detail" aria-labelledby="dlgName">
+  <div class="dlg-wrap">
+    <img class="dlg-photo" id="dlgPhoto" width="1200" height="750" alt="">
+    <button class="dlg-close" id="dlgClose" type="button" aria-label="Tutup detail">✕</button>
+    <div class="dlg-body">
+      <span class="area" id="dlgArea"></span>
+      <h3 id="dlgName"></h3>
+      <p class="blurb" id="dlgBlurb"></p>
+      <div class="meta" id="dlgMeta" style="margin:14px 0 20px"></div>
+      <a class="btn-go" id="dlgGo" href="#" target="_blank" rel="noopener"><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span>Ke Lokasi di Google Maps</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Registri foto statis: referensi literal per tempat agar export HTML mandiri meng-inline semua 135 foto (untuk APK Android/iPhone). Runtime membaca src dari sini, jadi sesudah export src menjadi data URI dan foto tetap tampil tanpa folder assets. -->
+<div id="photoRegistry" hidden aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<script>
+var CATS={semua:"Semua",cafe:"Cafe View Gunung",curug:"Curug & Air Terjun",keluarga:"Wisata Keluarga",kuliner:"Kuliner",santai:"Santai & Pemandangan"};
+var PLACES=[{"slug":"kebun-raya","name":"Kebun Raya Bogor","area":"Kota Bogor","cat":"santai","blurb":"Taman raksasa di tengah kota, adem buat jalan santai, piknik, dan foto di bawah pohon-pohon tua.","lat":-6.59762047,"lng":106.79957764,"street":"Jl. Otto Iskandardinata No. 13","hours":"08.00–16.00","rating":4.4},{"slug":"jatuh-hati","name":"Jatuh Hati Cafe & Resto","area":"Sentul","cat":"cafe","blurb":"Duduk beanbag outdoor menghadap perbukitan Sentul, paling enak buat ngobrol sore berdua.","lat":-6.57412999,"lng":106.91265653,"street":"Jl. Sentul–Jonggol, Babakan Madang","hours":"11.00–19.00","rating":null},{"slug":"curug-bidadari","name":"Curug Bidadari","area":"Sentul","cat":"curug","blurb":"Air terjun besar di Sentul Paradise Park, bisa main air di kolam bawahnya.","lat":-6.60895323,"lng":106.90526683,"street":"Sentul Paradise Park, Babakan Madang","hours":null,"rating":null},{"slug":"taman-safari","name":"Taman Safari Indonesia","area":"Cisarua, Puncak","cat":"keluarga","blurb":"Safari keliling lihat satwa dari mobil, lanjut wahana dan pertunjukan. Favorit keluarga seharian penuh.","lat":-6.68753226,"lng":106.94001736,"street":"Jl. Taman Safari, Cisarua","hours":null,"rating":4.1},{"slug":"soto-kuning","name":"Soto Kuning Pak M. Yusuf","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Soto kuning khas Bogor di kawasan kuliner Suryakencana, kuahnya gurih pekat.","lat":-6.60925418,"lng":106.80374882,"street":"Jl. Suryakencana No. 255","hours":"09.00–20.00","rating":null},{"slug":"gunung-mas","name":"Kebun Teh Gunung Mas","area":"Puncak","cat":"santai","blurb":"Hamparan kebun teh sejauh mata memandang, udara dingin, spot foto klasik Puncak.","lat":-6.70981433,"lng":106.96856614,"street":null,"hours":null,"rating":null},{"slug":"pasir-angin","name":"Pasir Angin PAS","area":"Megamendung","cat":"cafe","blurb":"Dek kayu menghadap lembah dan gunung, view-nya juara buat ngopi santai.","lat":-6.64506066,"lng":106.86677502,"street":"Jl. Haji Sobari Raya, Babakan Sirna, Megamendung","hours":"08.00–21.00","rating":null},{"slug":"leuwi-hejo","name":"Curug Leuwi Hejo","area":"Sentul / Jonggol","cat":"curug","blurb":"Kolam alami hijau jernih di antara bebatuan, favorit buat berenang dan lompat batu.","lat":-6.59266985,"lng":106.9549832,"street":null,"hours":null,"rating":null},{"slug":"jungleland","name":"JungleLand Sentul","area":"Sentul","cat":"keluarga","blurb":"Taman bermain wahana seru di Sentul, cocok buat anak dan yang suka adrenalin ringan.","lat":-6.57222702,"lng":106.89470392,"street":"Kawasan Sentul Nirwana, Jl. Jungle Land No. 1","hours":"10.00–17.00","rating":4.1},{"slug":"gurih-7","name":"Gurih 7","area":"Kota Bogor","cat":"kuliner","blurb":"Saung lesehan masakan Sunda, pas buat makan bareng keluarga besar.","lat":-6.57382103,"lng":106.80771641,"street":"Jl. Raya Pajajaran No. 102","hours":"09.00–21.00","rating":3.7},{"slug":"telaga-warna","name":"Telaga Warna","area":"Puncak","cat":"santai","blurb":"Danau tenang di pinggir jalan Puncak, enak buat berhenti, ngopi, dan lihat kabut turun.","lat":-6.65134514,"lng":106.89098421,"street":"Jl. Raya Puncak–Gadog No. 262","hours":"08.00–21.00","rating":null},{"slug":"kopi-nako","name":"Kopi Nako Kebon Jati","area":"Megamendung","cat":"cafe","blurb":"Ngopi di antara pohon jati dengan view perbukitan dan lampu kota pas malam.","lat":-6.63766897,"lng":106.86480049,"street":"Jl. Perjuangan, Kp. Legok Gadong, Megamendung","hours":"08.00–22.00","rating":null},{"slug":"curug-cilember","name":"Curug Cilember","area":"Cisarua, Puncak","cat":"curug","blurb":"Tujuh tingkat air terjun di hutan pinus, trekking ringan sambil dengar suara air.","lat":-6.66076886,"lng":106.9461923,"street":"Jl. Wisata Curug Cilember, Cisarua","hours":"06.00–18.00","rating":null},{"slug":"cimory-dairyland","name":"Cimory Dairyland","area":"Puncak","cat":"keluarga","blurb":"Peternakan mini, kasih makan hewan, dan jajan susu segar dengan udara Puncak yang sejuk.","lat":-6.65207259,"lng":106.90265264,"street":"Jl. Raya Puncak KM 76","hours":null,"rating":null},{"slug":"de-leuit","name":"De' Leuit","area":"Kota Bogor","cat":"kuliner","blurb":"Nasi jambal bakar legendaris Bogor, lauk Sunda-nya lengkap.","lat":-6.60711564,"lng":106.81027593,"street":"Jl. Pakuan No. 3","hours":"10.00–21.00","rating":null},{"slug":"situ-gede","name":"Situ Gede","area":"Kota Bogor","cat":"santai","blurb":"Danau di tepi hutan CIFOR, santai buat jalan pagi, mancing, dan jajan di warung tepi danau.","lat":-6.5554772386202,"lng":106.75779380521,"street":null,"hours":null,"rating":null},{"slug":"kopi-daong","name":"Kopi Daong","area":"Pancawati, Caringin","cat":"cafe","blurb":"Ngopi di tengah hutan pinus Pancawati, suasananya adem dan banyak spot foto.","lat":-6.72490467,"lng":106.8755281,"street":"Jl. Caringin-Cilengsi","hours":"09.00–21.00","rating":null},{"slug":"leuwi-lieuk","name":"Leuwi Lieuk","area":"Sentul / Jonggol","cat":"curug","blurb":"Lubuk air jernih kehijauan, seru buat main air bareng teman.","lat":-6.59661868,"lng":106.95665332,"street":"Jl. Gunungwangun–Jonggol, Kp. Cibereum","hours":"07.00–15.00","rating":null},{"slug":"nicoles-river-park","name":"Nicole's River Park","area":"Puncak","cat":"keluarga","blurb":"Taman warna-warni di tepi sungai, banyak spot foto dan wahana anak.","lat":-6.65008419,"lng":106.89685644,"street":"Jl. Raya Puncak KM 75 No. 57","hours":"08.30–17.00","rating":null},{"slug":"bumi-aki","name":"Bumi Aki","area":"Kota Bogor","cat":"kuliner","blurb":"Restoran Sunda klasik di Pajajaran, menu rumahan yang selalu ramai.","lat":-6.58401924,"lng":106.80592448,"street":"Jl. Raya Pajajaran No. 51","hours":"07.00–22.00","rating":null},{"slug":"villa-khayangan","name":"Villa Khayangan","area":"Sukamakmur, Jonggol","cat":"santai","blurb":"Spot foto di ketinggian dengan view perbukitan Jonggol, ramai pas sore hari.","lat":-6.63426432,"lng":107.00956392,"street":"Jl. Villa Khayangan, Sukamakmur","hours":null,"rating":null},{"slug":"ngopi-di-sawah","name":"Ngopi di Sawah","area":"Gadog, Puncak","cat":"cafe","blurb":"Makan dan ngopi di tepi sawah Gadog dengan latar perbukitan Puncak.","lat":-6.65526185,"lng":106.86836669,"street":"Jl. Puri Cemara No.km. 72 no.90","hours":"11.00–21.00","rating":null},{"slug":"curug-cigamea","name":"Curug Cigamea","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun kembar di kaki Gunung Salak, suasananya masih alami dan sejuk.","lat":-6.69470785,"lng":106.6861838,"street":"Jl. Curug Cigamea, Pamijahan","hours":null,"rating":null},{"slug":"jungle-waterpark","name":"The Jungle Waterpark","area":"Kota Bogor","cat":"keluarga","blurb":"Main air dan seluncuran di dalam kota, nggak perlu jauh-jauh naik ke Puncak.","lat":-6.63447066,"lng":106.79506555,"street":"Jl. Bukit Nirwana Raya, Bogor Nirwana Residence","hours":"09.00–17.00","rating":4.1},{"slug":"ah-poong","name":"Ah Poong Sentul","area":"Sentul","cat":"kuliner","blurb":"Pasar kuliner tepi sungai di Sentul, banyak pilihan jajanan dan makanan.","lat":-6.57014256,"lng":106.84595086,"street":"Jl. Ir H Juanda","hours":"10.00–21.00","rating":null},{"slug":"hambalang","name":"Wisata Alam Hambalang","area":"Citeureup","cat":"santai","blurb":"Perbukitan hijau dekat Sentul, enak buat santai sore lihat matahari terbenam.","lat":-6.53886972,"lng":106.89278546,"street":"Jl. Raya Hambalang No. 2, Citeureup","hours":"08.00–16.30","rating":null},{"slug":"upper-clift","name":"The Upper Clift Resort & Cafe","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Cafe dan resort di Bojong Koneng dengan pemandangan perbukitan Sentul dari ketinggian.","lat":-6.61271786,"lng":106.90143561,"street":"The Upper Clift Resort & Cafe Sentul, Jl. Raya Bojong Koneng","hours":null,"rating":null},{"slug":"curug-luhur","name":"Curug Luhur","area":"Tenjolaya, Gunung Salak","cat":"curug","blurb":"Air terjun lebar bertingkat dengan kolam main air, cocok liburan keluarga.","lat":-6.66008953,"lng":106.70582133,"street":"Jl. Hegarmanah, Tenjolaya","hours":"08.00–18.00","rating":null},{"slug":"taman-wisata-matahari","name":"Taman Wisata Matahari","area":"Cisarua, Puncak","cat":"keluarga","blurb":"Wisata keluarga legendaris di Puncak: perahu, wahana air, dan area bermain luas.","lat":-6.66101886,"lng":106.9170762,"street":"Jl. Raya Puncak, Cisarua","hours":"09.00–17.00","rating":null},{"slug":"asinan-gedung-dalam","name":"Asinan Sedap Gedung Dalam","area":"Pajajaran, Kota Bogor","cat":"kuliner","blurb":"Asinan khas Bogor yang legendaris, segar asam manis pedas.","lat":-6.62108399,"lng":106.81716251,"street":"Jl. Raya Pajajaran Jl. V Point No.1","hours":"07.00–19.30","rating":null},{"slug":"enchanting-valley","name":"Enchanting Valley","area":"Puncak","cat":"santai","blurb":"Lembah hijau nan tenang dari Taman Safari, enak buat jalan santai dan foto pemandangan.","lat":-6.65899543,"lng":106.91513755,"street":"Jl. Raya Puncak KM 77","hours":"09.00–17.00","rating":null},{"slug":"edensor-hills","name":"Edensor Hills","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Dek outdoor menghadap lembah dan gunung, enak buat sore santai di Sentul.","lat":-6.61460637,"lng":106.90181582,"street":"Jl. Air Terjun No.11","hours":"10.00–18.00","rating":4.7},{"slug":"curug-nangka","name":"Curug Nangka","area":"Tamansari, Gunung Salak","cat":"curug","blurb":"Air terjun tinggi di kaki Gunung Salak, dikelilingi hutan yang rimbun.","lat":-6.66781999,"lng":106.7268989,"street":null,"hours":"08.00–17.00","rating":null},{"slug":"minimania-puncak","name":"MiniMania Taman Miniatur Dunia","area":"Cisarua, Puncak","cat":"keluarga","blurb":"Taman miniatur landmark dunia, seru buat foto-foto bareng keluarga.","lat":-6.65440912,"lng":106.87662113,"street":"Jl. Raya Cibogo No.72","hours":"08.00–17.30","rating":null},{"slug":"cungkring-pak-jumat","name":"Cungkring Pak Jumat","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Cungkring khas Suryakencana, kikil dan gorengan disiram bumbu kacang.","lat":-6.60975731,"lng":106.8043427,"street":"Suryakencana St No.285","hours":"07.00–21.00","rating":null},{"slug":"kampung-budaya","name":"Kampung Budaya Sindangbarang","area":"Tamansari, Bogor","cat":"santai","blurb":"Kampung budaya Sunda tertua, belajar tradisi sambil jalan-jalan santai.","lat":-6.63040156,"lng":106.76166105,"street":"Jl. E. Sumawijaya Km 1, Tamansari","hours":"08.00–16.00","rating":null},{"slug":"kopi-koneng","name":"Kopi Koneng Sentul","area":"Sentul","cat":"cafe","blurb":"Ngopi dengan view perbukitan Bojong Koneng, favorit pesepeda dan penikmat kopi.","lat":-6.6229477,"lng":106.90172129,"street":"Jl. Gunung Batu","hours":"08.00–21.00","rating":null},{"slug":"curug-ngumpet","name":"Curug Ngumpet","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun di kawasan Gunung Salak Endah, kolamnya jernih buat main air.","lat":-6.69343808,"lng":106.69180808,"street":null,"hours":"07.00–18.00","rating":4.3},{"slug":"kuntum-farmfield","name":"Kuntum Farmfield","area":"Tajur, Kota Bogor","cat":"keluarga","blurb":"Peternakan mini di Tajur, anak bisa kasih makan hewan dan belajar berkebun.","lat":-6.6416844,"lng":106.83977637,"street":"Komplek, Jl. Teras Hijau Residence Jl. Raya Tajur No.291","hours":"08.00–18.00","rating":null},{"slug":"ngohiang-gang-aut","name":"Ngohiang Gang Aut","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Ngohiang legendaris Gang Aut sejak lama, gurih dan selalu ramai.","lat":-6.61028494,"lng":106.8049453,"street":"Suryakencana St No.309 A","hours":"10.00–18.00","rating":null},{"slug":"alun-alun-bogor","name":"Alun-Alun Kota Bogor","area":"Kota Bogor","cat":"santai","blurb":"Alun-alun di jantung Kota Bogor, enak buat jalan santai dan olahraga ringan.","lat":-6.59448458,"lng":106.79171487,"street":"Jl. Kapten Muslihat No.17 A","hours":null,"rating":null},{"slug":"richie-garden","name":"Richie Garden Sentul","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Restoran taman di Bojong Koneng, duduk santai menghadap gunung dan kebun.","lat":-6.62392098,"lng":106.90192943,"street":"Jl. Gunung Batu","hours":"07.00–17.00","rating":null},{"slug":"curug-pangeran","name":"Curug Pangeran","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Kolam alami berwarna hijau tosca di bawah air terjun kecil yang tenang.","lat":-6.69916679,"lng":106.69296388,"street":"Pasir leunyit","hours":"07.00–17.00","rating":null},{"slug":"warso-farm","name":"Kebun Durian Warso Farm","area":"Cijeruk","cat":"keluarga","blurb":"Kebun durian di Cijeruk, enak buat wisata kebun dan kuliner durian.","lat":-6.69010801,"lng":106.79127513,"street":"Jl. K.H. Halimi","hours":"09.00–17.00","rating":null},{"slug":"laksa-pak-inin","name":"Warung Laksa Pak Inin","area":"Cikaret, Kota Bogor","cat":"kuliner","blurb":"Laksa Bogor kuah kuning gurih dengan oncom dan kemangi.","lat":-6.65297305,"lng":106.80028862,"street":"Jl. RE. Soemantadiredja","hours":"06.00–16.00","rating":null},{"slug":"gunung-pancar","name":"Gunung Pancar","area":"Sentul","cat":"santai","blurb":"Hutan pinus di Sentul, adem buat jalan santai, camping, dan foto-foto.","lat":-6.580894,"lng":106.90502522,"street":"Gunung pancar jl.kp cimandala rt001/007","hours":null,"rating":3.9},{"slug":"sawah-segar","name":"Sawah Segar Sentul","area":"Sentul","cat":"cafe","blurb":"Cafe di tengah hamparan sawah hijau Sentul, suasananya tenang dan asri.","lat":-6.62456722,"lng":106.90659894,"street":null,"hours":"10.00–18.00","rating":null},{"slug":"curug-cikuluwung","name":"Curug Cikuluwung","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun di antara tebing batu dengan kolam biru kehijauan.","lat":-6.63934192,"lng":106.64434966,"street":null,"hours":"08.00–17.00","rating":null},{"slug":"highland-park","name":"The Highland Park Resort Bogor","area":"Ciomas","cat":"keluarga","blurb":"Resort keluarga di Ciomas dengan kolam renang dan seluncuran air.","lat":-6.65825301,"lng":106.72943599,"street":null,"hours":null,"rating":null},{"slug":"toge-goreng-gebro","name":"Toge Goreng H. Gebro","area":"Pasar Anyar, Kota Bogor","cat":"kuliner","blurb":"Toge goreng legendaris Pasar Anyar dengan bumbu tauco yang khas.","lat":-6.5919558,"lng":106.79344143,"street":"Blok B.2, Jl. Dewi Sartika No.35 Pasar Anyar","hours":"10.00–17.00","rating":null},{"slug":"bukit-ciherang","name":"Bukit Ciherang Panorama Alam Jonggol","area":"Jonggol","cat":"santai","blurb":"Bukit panorama di Jonggol dengan pemandangan pegunungan sejauh mata memandang.","lat":-6.54704634,"lng":106.94076411,"street":null,"hours":null,"rating":null},{"slug":"anthology-coffee","name":"Anthology Coffee and Tea","area":"Danau Teratai, Sentul","cat":"cafe","blurb":"Cafe tepi Danau Teratai Sentul, enak buat ngopi pagi atau sore.","lat":-6.57509915,"lng":106.86461629,"street":"Komplek Danau Teratai Jl. MH. Thamrin","hours":"08.00–20.00","rating":null},{"slug":"curug-pasir-reungit","name":"Curug Pasir Reungit","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun tinggi di Gunung Salak Endah, segar buat basah-basahan.","lat":-6.67625901,"lng":106.69011309,"street":"Jl. Raya Gn. Salak Endah","hours":"07.00–17.00","rating":null},{"slug":"marcopolo-waterpark","name":"Marcopolo Water Adventure","area":"Kota Bogor","cat":"keluarga","blurb":"Waterpark di dalam kota dengan kolam dan seluncuran buat anak.","lat":-6.5473629,"lng":106.78261783,"street":"Jl. Bukit Cimanggu City Raya Jl. Sholeh Iskandar","hours":"07.00–21.00","rating":null},{"slug":"bir-kotjok","name":"Es Bir Kotjok Bogor Si Abah","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Minuman jahe susu khas Bogor, hangat dan berempah.","lat":-6.6093645,"lng":106.80387416,"street":"Suryakencana St No.291-299","hours":null,"rating":null},{"slug":"bukit-pinus-cisalada","name":"Wisata Alam Bukit Pinus Cisalada","area":"Sukamakmur, Jonggol","cat":"santai","blurb":"Rest area hutan pinus di Puncak Dua, enak buat berhenti dan santai.","lat":-6.63875166,"lng":107.01135651,"street":null,"hours":null,"rating":null},{"slug":"finch-coffee","name":"Finch Coffee & Kitchen","area":"Sentul","cat":"cafe","blurb":"Cafe kaca di Sentul dengan suasana hijau, cocok buat brunch dan ngobrol.","lat":-6.58423145,"lng":106.88232513,"street":"Jl. Pakuan","hours":"09.00–22.00","rating":null},{"slug":"curug-seribu","name":"Curug Seribu","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun tinggi yang megah di Pamijahan, trekking-nya menantang.","lat":-6.70945002,"lng":106.68320945,"street":null,"hours":"08.00–16.00","rating":null},{"slug":"taman-buah-mekarsari","name":"Taman Buah Mekarsari","area":"Cileungsi","cat":"keluarga","blurb":"Taman buah luas di Cileungsi dengan danau dan kebun buah tropis.","lat":-6.41468759,"lng":106.9865245,"street":"Jl. Raya Cileungsi - Jonggol No.KM.3","hours":null,"rating":null},{"slug":"martabak-air-mancur","name":"Martabak Air Mancur","area":"Air Mancur, Kota Bogor","cat":"kuliner","blurb":"Martabak legendaris Air Mancur, manisnya pas dan selalu antre.","lat":-6.58164838,"lng":106.79689988,"street":"Jl. Jend. Sudirman No.64","hours":"10.00–22.00","rating":null},{"slug":"danau-summarecon","name":"Danau Summarecon Bogor","area":"Summarecon Bogor","cat":"santai","blurb":"Danau di Summarecon Bogor, cantik buat jalan sore dan lihat matahari terbenam.","lat":-6.6238967,"lng":106.85519995,"street":null,"hours":null,"rating":null},{"slug":"de-boekit","name":"De Boekit Coffee and Kitchen","area":"Sentul","cat":"cafe","blurb":"Duduk di dek kaca menghadap hamparan hijau Sentul sampai jauh ke horizon.","lat":-6.55176747,"lng":106.89558736,"street":null,"hours":"08.00–21.00","rating":null},{"slug":"curug-ratu","name":"Curug Ratu","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun bertingkat dengan kolam jernih di kaki Gunung Salak.","lat":-6.71443807,"lng":106.69493208,"street":null,"hours":null,"rating":null},{"slug":"water-kingdom-mekarsari","name":"Water Kingdom Mekarsari","area":"Cileungsi","cat":"keluarga","blurb":"Waterpark besar di Mekarsari dengan seluncuran dan kolam ombak.","lat":-6.41079633,"lng":106.9925741,"street":"Jl. Raya Cileungsi - Jonggol No.3","hours":null,"rating":4.0},{"slug":"roti-unyil-venus","name":"Roti Unyil Venus","area":"Pajajaran, Kota Bogor","cat":"kuliner","blurb":"Roti unyil mungil aneka rasa, oleh-oleh khas Bogor sejak lama.","lat":-6.59025219,"lng":106.80482398,"street":"Jl. Raya Pajajaran No.9","hours":"07.00–18.00","rating":null},{"slug":"danau-tamansari","name":"Danau Tamansari Ciapus","area":"Tamansari","cat":"santai","blurb":"Danau tenang di Tamansari dengan latar Gunung Salak.","lat":-6.65354869,"lng":106.75382197,"street":"Jl. Tamansari","hours":null,"rating":null},{"slug":"highlanders-cafe","name":"Highlanders Cafe","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Ngopi di ketinggian Bojong Koneng dengan latar pegunungan Sentul.","lat":-6.61542765,"lng":106.90190658,"street":"Jalan Gunung Batu, Bojong Koneng","hours":"09.00–18.00","rating":null},{"slug":"curug-cipamingkis","name":"Curug Cipamingkis","area":"Sukamakmur, Jonggol","cat":"curug","blurb":"Air terjun di jalur Puncak Dua, ada kolam dan area santai di sekitarnya.","lat":-6.64044523,"lng":107.01141574,"street":"Jl. Puncak Dua","hours":null,"rating":null},{"slug":"taman-budaya-sentul","name":"Taman Budaya Sentul City","area":"Sentul","cat":"keluarga","blurb":"Taman hijau luas di Sentul City buat piknik, jalan santai, dan acara keluarga.","lat":-6.58418673,"lng":106.88318242,"street":"Jl. Siliwangi No.1","hours":"09.00–17.00","rating":null},{"slug":"lapis-bogor-sangkuriang","name":"Lapis Bogor Sangkuriang","area":"Kota Bogor","cat":"kuliner","blurb":"Lapis talas khas Bogor, oleh-oleh favorit buat dibawa pulang.","lat":-6.58750935,"lng":106.79712456,"street":"Jl. Jend. Sudirman No.22.c","hours":"06.00–22.00","rating":null},{"slug":"situ-tunggilis","name":"Danau Situ Tunggilis","area":"Cileungsi","cat":"santai","blurb":"Danau ekowisata di Cileungsi, tenang buat santai di tepi air.","lat":-6.41997348,"lng":107.02964536,"street":"Setusari, Kec. Cileungsi","hours":null,"rating":null},{"slug":"alam-koneng","name":"Alam Koneng Cafe & Eat Hub","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Cafe outdoor di Bojong Koneng, tempat duduknya menyebar di area hijau.","lat":-6.60881303,"lng":106.89504293,"street":"Jl. Raya Bojong Koneng","hours":"12.00–23.30","rating":null},{"slug":"curug-ciherang","name":"Curug Ciherang","area":"Sukamakmur, Jonggol","cat":"curug","blurb":"Wisata air terjun dan kolam di Sukamakmur, ramai buat liburan keluarga.","lat":-6.63341445,"lng":107.00386526,"street":null,"hours":"08.00–18.00","rating":null},{"slug":"animalium","name":"Animalium BRIN","area":"Cibinong","cat":"keluarga","blurb":"Museum satwa BRIN di Cibinong, koleksinya seru buat edukasi anak.","lat":-6.49608324,"lng":106.84966326,"street":"KST SOEKARNO, Jl. Raya Jakarta-Bogor No.KM 46","hours":"09.00–16.00","rating":null},{"slug":"macaroni-panggang","name":"Macaroni Panggang","area":"Kota Bogor","cat":"kuliner","blurb":"Macaroni schotel panggang legendaris Bogor, gurih dan creamy.","lat":-6.58895552,"lng":106.80259783,"street":"Jl. Salak Jl. Sangga Buana No.24","hours":"07.00–22.00","rating":3.9},{"slug":"situ-udik","name":"Wisata Alam Situ Udik","area":"Kabupaten Bogor","cat":"santai","blurb":"Wisata danau dan taman di Kabupaten Bogor, suasananya asri.","lat":-6.62614698,"lng":106.64873701,"street":null,"hours":"08.00–17.00","rating":null},{"slug":"km0-sentul","name":"KM 0 Sentul","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Titik kumpul favorit di Bojong Koneng buat istirahat, ngopi, dan lihat pemandangan.","lat":-6.6191401,"lng":106.90129749,"street":"KM 0","hours":null,"rating":null},{"slug":"curug-country","name":"Curug Country","area":"Jonggol","cat":"curug","blurb":"Air terjun bertingkat di Jonggol dengan kolam alami di bawahnya.","lat":-6.57047493,"lng":107.11905828,"street":"Jl. Cijejetpolri","hours":null,"rating":null},{"slug":"museum-zoologi","name":"Museum Zoologi Bogor","area":"Kota Bogor","cat":"keluarga","blurb":"Museum zoologi di samping Kebun Raya, koleksi satwanya lengkap.","lat":-6.60355665,"lng":106.79690676,"street":"Jl. Ir. H. Juanda No.9","hours":"08.00–16.00","rating":null},{"slug":"pia-apple-pie","name":"PIA Apple Pie","area":"Kota Bogor","cat":"kuliner","blurb":"Apple pie dan aneka kue khas Bogor buat oleh-oleh.","lat":-6.59019228,"lng":106.8025579,"street":"Jl. Pangrango No.10","hours":"07.00–20.00","rating":4.3},{"slug":"museum-balai-kirti","name":"Museum Kepresidenan Balai Kirti","area":"Kota Bogor","cat":"santai","blurb":"Museum kepresidenan di kompleks Istana Bogor, ada patung dan koleksi para presiden Indonesia.","lat":-6.59841905,"lng":106.79437739,"street":"Jl. Ir. H. Juanda No.1","hours":null,"rating":null},{"slug":"marinos-cafe","name":"Marinos Cafe Sentul","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Cafe keluarga di Bojong Koneng dengan area outdoor yang luas.","lat":-6.61601697,"lng":106.892684,"street":"Jl. Babakan - Bojong Koneng","hours":null,"rating":null},{"slug":"curug-panjang","name":"Curug Panjang","area":"Megamendung","cat":"curug","blurb":"Air terjun di Megamendung dengan aliran lebar di antara bebatuan.","lat":-6.64627485,"lng":106.94521853,"street":null,"hours":null,"rating":null},{"slug":"melrimba-garden","name":"Melrimba Garden","area":"Cipanas, Puncak","cat":"keluarga","blurb":"Taman bunga di Puncak dengan hamparan bunga warna-warni dan udara sejuk.","lat":-6.69860066,"lng":106.99480129,"street":"Melrimba Garden","hours":"08.00–22.00","rating":4.5},{"slug":"soto-mie-pak-kumis","name":"Soto Mie Pak Kumis","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Soto mie khas Bogor di Suryakencana dengan risol dan kikil.","lat":-6.60850672,"lng":106.80296315,"street":"Suryakencana St No.217","hours":"07.00–20.00","rating":null},{"slug":"taman-hutan-kota","name":"Taman Hutan Kota Bogor","area":"Kota Bogor","cat":"santai","blurb":"Hutan kota di Bogor, rindang buat jalan pagi dan menghirup udara segar.","lat":-6.54482688,"lng":106.81292648,"street":null,"hours":null,"rating":null},{"slug":"cafe-palemboko","name":"Cafe Palemboko Sentul","area":"Bojong Koneng, Sentul","cat":"cafe","blurb":"Cafe santai di Bojong Koneng, enak buat ngopi sambil lihat perbukitan.","lat":-6.62511582,"lng":106.90245583,"street":"Jl. Lodaya kp. Cikeas, Desa","hours":"08.00–18.00","rating":null},{"slug":"curug-naga","name":"Curug Naga","area":"Megamendung","cat":"curug","blurb":"Air terjun di celah tebing Megamendung, kolamnya dalam dan jernih.","lat":-6.64933067,"lng":106.94282857,"street":"Desa Citamiang Megamendung Megamendung","hours":"09.00–17.00","rating":null},{"slug":"chevilly-resort","name":"Chevilly Resort and Camp","area":"Ciawi","cat":"keluarga","blurb":"Resort dan camping keluarga di Ciawi dengan kolam dan area bermain.","lat":-6.68716801,"lng":106.87253805,"street":"Jl. Veteran III","hours":null,"rating":null},{"slug":"doclang-pak-odik","name":"Doclang Pak Odik","area":"Dramaga","cat":"kuliner","blurb":"Doclang khas Bogor, lontong dan kentang disiram bumbu kacang.","lat":-6.56746058,"lng":106.73525338,"street":"Jl. Lkr. Dramaga","hours":"07.00–13.00","rating":null},{"slug":"hutan-pinus-pasir-koja","name":"Hutan Pinus Pasir Koja","area":"Caringin","cat":"santai","blurb":"Hutan pinus di Caringin, ada hammock dan jalur jalan santai.","lat":-6.70618465,"lng":106.88376752,"street":null,"hours":null,"rating":null},{"slug":"damar-langit","name":"Damar Langit","area":"Puncak","cat":"cafe","blurb":"Resort dan resto di lereng Puncak dengan pemandangan lembah hijau.","lat":-6.67132846,"lng":106.95403059,"street":null,"hours":"10.00–21.00","rating":null},{"slug":"curug-cibulao","name":"Curug Cibulao","area":"Megamendung","cat":"curug","blurb":"Kolam biru jernih di Megamendung, favorit buat berenang dan main air.","lat":-6.64513532,"lng":106.95083962,"street":"Jl. Kp. Sunda Paseban","hours":"08.00–17.00","rating":null},{"slug":"cibalung-happy-land","name":"Cibalung Happy Land","area":"Bogor Selatan","cat":"keluarga","blurb":"Waterpark keluarga di Bogor Selatan dengan kolam dan seluncuran anak.","lat":-6.69034009,"lng":106.80826729,"street":"Jl. Raya Cihideung","hours":"09.00–17.00","rating":null},{"slug":"kampoeng-koneng","name":"Kampoeng Koneng Sentul","area":"Sentul","cat":"kuliner","blurb":"Masakan Sunda di Bojong Koneng dengan pemandangan perbukitan.","lat":-6.59356575,"lng":106.8883248,"street":"Sentul, Jl. Raya Bojong Koneng","hours":"10.00–17.00","rating":null},{"slug":"paralayang-puncak","name":"Wisata Paralayang Gantolle Puncak","area":"Puncak","cat":"santai","blurb":"Spot paralayang di Puncak, bisa lihat pemandangan dari ketinggian.","lat":-6.70014327,"lng":106.97288428,"street":"Paralayang gantolle, Jl. Raya Puncak","hours":"08.00–17.00","rating":null},{"slug":"bavarian-haus","name":"Bavarian Haus Puncak","area":"Puncak","cat":"cafe","blurb":"Restoran ala Jerman di Puncak, terkenal dengan sosis dan grill-nya.","lat":-6.65417483,"lng":106.8755435,"street":"Jl. Raya Puncak - Cianjur No.48","hours":"10.00–21.00","rating":null},{"slug":"curug-leuwi-asih","name":"Curug Leuwi Asih","area":"Sentul","cat":"curug","blurb":"Bendungan air terjun lebar di Sentul, enak buat main air dan trekking ringan.","lat":-6.58831372,"lng":106.9287143,"street":"Jl. Kp. Wangun landeuh","hours":"08.00–17.00","rating":null},{"slug":"tirta-sanita","name":"Tirta Sanita Hot Spring","area":"Ciseeng","cat":"keluarga","blurb":"Pemandian air panas alami di Ciseeng, enak buat berendam santai.","lat":-6.43097331,"lng":106.69581244,"street":"Jl. Raya Ciseeng","hours":"07.00–17.00","rating":null},{"slug":"kluwih-sunda","name":"Kluwih Sunda Authentic","area":"Bina Marga, Kota Bogor","cat":"kuliner","blurb":"Restoran Sunda di Bina Marga dengan menu rumahan yang lengkap.","lat":-6.60290326,"lng":106.81087811,"street":"Jl. Bina Marga No.12","hours":"11.00–21.00","rating":4.4},{"slug":"sevillage-puncak","name":"Sevillage Puncak","area":"Ciloto, Puncak","cat":"santai","blurb":"Glamping dan taman di Ciloto Puncak dengan pemandangan lembah hijau.","lat":-6.7149984,"lng":106.99936512,"street":null,"hours":"09.00–21.30","rating":null},{"slug":"kopi-tubing","name":"Kopi Tubing Cafe & Resto","area":"Pamijahan","cat":"cafe","blurb":"Ngopi di tepi sungai Pamijahan, sekalian main tubing di aliran sungainya.","lat":-6.68293389,"lng":106.6637569,"street":"Jl. Gn. Menir","hours":"09.00–20.00","rating":null},{"slug":"curug-cibaliung","name":"Curug Cibaliung","area":"Sentul / Jonggol","cat":"curug","blurb":"Lubuk jernih di antara bebatuan besar, jalur trekking favorit di Sentul.","lat":-6.59959191,"lng":106.95856668,"street":"Jl. Gunungwangun","hours":null,"rating":null},{"slug":"nirvana-valley","name":"Nirvana Valley Resort","area":"Puncak Dua, Jonggol","cat":"keluarga","blurb":"Resort lembah di Puncak Dua dengan taman bunga dan pemandangan gunung.","lat":-6.63534616,"lng":107.00900325,"street":"Jl. Puncak Dua","hours":null,"rating":null},{"slug":"laksa-aut","name":"Laksa Aut Mang Wahyu","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Laksa khas Bogor di Gang Aut Suryakencana yang sudah lama terkenal.","lat":-6.6105252,"lng":106.80438749,"street":"Suryakencana St Gg. Aut","hours":"09.00–18.00","rating":null},{"slug":"taman-khayalan","name":"Taman Khayalan","area":"Kota Bogor","cat":"santai","blurb":"Taman kota rindang di Bogor buat santai dan jalan pagi.","lat":-6.5816254,"lng":106.79854115,"street":"Jl. Ciremei Ujung No.28","hours":null,"rating":null},{"slug":"teras-gadog","name":"Teras Gadog","area":"Megamendung, Puncak","cat":"cafe","blurb":"Cafe dek kayu di Megamendung dengan suasana hutan dan udara sejuk.","lat":-6.68208888,"lng":106.89861952,"street":"Jl. Cikopo Sel. No.19A","hours":"10.00–21.00","rating":null},{"slug":"curug-putri-kencana","name":"Curug Putri Kencana","area":"Sentul","cat":"curug","blurb":"Aliran sungai jernih di antara bebatuan, seru buat main air bareng teman.","lat":-6.59773898,"lng":106.93501143,"street":null,"hours":"07.00–17.00","rating":null},{"slug":"taman-bunga-nusantara","name":"Taman Bunga Nusantara","area":"Cipanas, Puncak","cat":"keluarga","blurb":"Taman bunga besar di Cipanas, hamparan bunganya cantik buat jalan santai.","lat":-6.72767158,"lng":107.07940631,"street":"Jl. Mariwati No.7","hours":"09.00–17.00","rating":4.1},{"slug":"bakso-king","name":"Bakso King Suryakencana","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Bakso sapi di Suryakencana, kuahnya gurih dan porsinya mantap.","lat":-6.60358947,"lng":106.79897595,"street":"Suryakencana St No.22","hours":"07.00–19.00","rating":null},{"slug":"kampung-labirin","name":"Kampung Labirin","area":"Kota Bogor","cat":"santai","blurb":"Kampung wisata tepi sungai di Kota Bogor dengan gang-gang unik.","lat":-6.60777759,"lng":106.80625886,"street":"Kp Jl. Kb. Jukut","hours":null,"rating":null},{"slug":"arimbi-coffee","name":"Arimbi Coffee Cafe & Resto","area":"Cibogo, Puncak","cat":"cafe","blurb":"Cafe taman di Cibogo Puncak, adem buat istirahat di perjalanan.","lat":-6.65387838,"lng":106.87346555,"street":"Jl. Raya Puncak Cibogo II No.21","hours":"10.00–22.00","rating":null},{"slug":"curug-kembar","name":"Curug Kembar","area":"Karangtengah, Sentul","cat":"curug","blurb":"Aliran air deras di Karangtengah Sentul, dikelilingi hutan hijau.","lat":-6.60625648,"lng":106.96361087,"street":null,"hours":"06.00–18.00","rating":null},{"slug":"little-venice","name":"Little Venice Kota Bunga","area":"Cipanas, Puncak","cat":"keluarga","blurb":"Naik gondola di danau Kota Bunga Cipanas ala Venesia.","lat":-6.69408501,"lng":107.0414548,"street":"Jl. Hanjawar - Pacet, Jl. Kota Bunga","hours":"09.00–16.30","rating":null},{"slug":"kedai-merah","name":"Kedai Merah Roti Panas Suryakencana","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Roti panas legendaris Suryakencana, empuk dan wangi mentega.","lat":-6.60738877,"lng":106.80139542,"street":"Suryakencana St Gg. Besi No.170","hours":"08.00–18.30","rating":null},{"slug":"taman-kolam-cinta","name":"Taman Kolam Cinta Bogor","area":"Kabupaten Bogor","cat":"santai","blurb":"Taman keluarga dengan kolam dan area bermain di Kabupaten Bogor.","lat":-6.59587448,"lng":106.66033284,"street":"kuasic community, Taman Kolam Cinta","hours":"08.00–17.00","rating":null},{"slug":"kanoopi-coffee","name":"Kanoopi Coffee and Eatery","area":"Puncak","cat":"cafe","blurb":"Cafe beratap unik di Puncak dengan taman hijau di sekelilingnya.","lat":-6.67944002,"lng":106.93117821,"street":"Jl. Raya Puncak - Gadog No.601","hours":"09.00–21.00","rating":null},{"slug":"curug-cikawah","name":"Curug Cikawah","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun di Pamijahan dengan jalur melewati sawah dan perbukitan.","lat":-6.72390218,"lng":106.66363119,"street":null,"hours":"07.00–11.00","rating":null},{"slug":"kebun-raya-cibodas","name":"Kebun Raya Cibodas","area":"Cibodas, Puncak","cat":"keluarga","blurb":"Kebun raya di kaki Gunung Gede, adem buat piknik dan jalan di taman.","lat":-6.74127257,"lng":107.0076037,"street":"Jl. Kebun Raya Cibodas","hours":"08.00–16.00","rating":null},{"slug":"sentra-kuliner-bogor","name":"Sentra Kuliner Bogor","area":"Bina Marga, Kota Bogor","cat":"kuliner","blurb":"Pusat kuliner di Bina Marga dengan banyak pilihan makanan.","lat":-6.60463003,"lng":106.80783642,"street":"Jl. Bina Marga Kp. Parung Jambu No.1","hours":"08.00–22.00","rating":null},{"slug":"museum-perjuangan","name":"Museum Perjuangan Bogor","area":"Kota Bogor","cat":"santai","blurb":"Museum sejarah perjuangan di Kota Bogor, koleksinya edukatif.","lat":-6.59307266,"lng":106.78792911,"street":"Jl. Merdeka No.56","hours":"08.00–16.00","rating":null},{"slug":"kopi-nako-sentul","name":"Kopi Nako Sentul City","area":"Sentul","cat":"cafe","blurb":"Cafe luas di Sentul City, enak buat nongkrong lama bareng teman.","lat":-6.56437021,"lng":106.8476454,"street":"Jl. Jend. Sudirman","hours":"08.00–00.00","rating":null},{"slug":"curug-ciparay","name":"Curug Ciparay","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Air terjun tinggi di Pamijahan, suasananya masih alami dan sepi.","lat":-6.70863212,"lng":106.68144122,"street":"Kp.Raina Ciputri Rt 05/08","hours":"07.00–16.00","rating":null},{"slug":"telaga-kahuripan","name":"Telaga Kahuripan","area":"Parung","cat":"keluarga","blurb":"Danau wisata di Parung buat santai, naik perahu, dan kuliner tepi danau.","lat":-6.48061009,"lng":106.69913889,"street":"Jalan Raya Parung","hours":null,"rating":null},{"slug":"saung-kuring","name":"Rumah Makan Saung Kuring","area":"Suryakencana, Kota Bogor","cat":"kuliner","blurb":"Rumah makan Sunda di Suryakencana, cocok buat makan bareng keluarga.","lat":-6.60560761,"lng":106.80045479,"street":"Suryakencana St No.85","hours":"08.00–19.00","rating":null},{"slug":"pura-gunung-salak","name":"Pura Gunung Salak","area":"Tamansari, Gunung Salak","cat":"santai","blurb":"Pura di kaki Gunung Salak dengan suasana tenang dan pemandangan hijau.","lat":-6.66839641,"lng":106.73541438,"street":null,"hours":"09.00–17.00","rating":null},{"slug":"sanubari-coffee","name":"Sanubari Coffee & Eatery Puncak","area":"Puncak","cat":"cafe","blurb":"Cafe di tepi sungai kecil Puncak, suasananya teduh dan alami.","lat":-6.6706678,"lng":106.95908534,"street":null,"hours":"09.00–22.00","rating":null},{"slug":"curug-arca","name":"Curug Cibeet Kampung Arca","area":"Sukamakmur, Jonggol","cat":"curug","blurb":"Air terjun tinggi di Kampung Arca Sukamakmur dengan tebing batu besar.","lat":-6.66682515,"lng":107.00472927,"street":null,"hours":"07.00–16.00","rating":null},{"slug":"the-ranch-puncak","name":"The Ranch Puncak","area":"Cisarua, Puncak","cat":"keluarga","blurb":"Taman bunga dan bangunan kaca ikonik di Puncak, spot foto favorit.","lat":-6.65912363,"lng":106.91402594,"street":"Jl. Raya Puncak - Gadog No.KM 77","hours":"09.00–20.00","rating":null},{"slug":"sundayuk-sentul","name":"SundaYuk! Restoran Sunda","area":"Sentul","cat":"kuliner","blurb":"Restoran Sunda keluarga di Sentul dengan area makan yang luas.","lat":-6.54318215,"lng":106.85240766,"street":"Sentul sirkuit, Exit Toll KM","hours":"10.00–19.30","rating":null},{"slug":"selasih-danau-bogor-raya","name":"Selasih Danau Bogor Raya","area":"Danau Bogor Raya, Kota Bogor","cat":"santai","blurb":"Santai di tepi Danau Bogor Raya dengan pemandangan gunung di kejauhan.","lat":-6.60028206,"lng":106.82249423,"street":"Jl. Danau Bogor Raya No.7 Blok I-5","hours":"07.00–14.00","rating":null},{"slug":"cafe-bukit-cengkeh","name":"Cafe Bukit Cengkeh","area":"Sukamakmur, Jonggol","cat":"cafe","blurb":"Cafe dek bambu di jalur Puncak Dua Jonggol dengan view perbukitan.","lat":-6.62499512,"lng":107.01021685,"street":"Kp Jl. Rw. Geude","hours":"09.00–21.00","rating":null},{"slug":"curug-cihurang","name":"Air Terjun Cihurang","area":"Pamijahan, Gunung Salak","cat":"curug","blurb":"Dua aliran air terjun berdampingan di kawasan Gunung Salak Endah.","lat":-6.68849013,"lng":106.69011614,"street":null,"hours":null,"rating":null},{"slug":"taman-fathan-hambalang","name":"Taman Fathan Hambalang","area":"Hambalang, Citeureup","cat":"keluarga","blurb":"Taman santai di Hambalang dengan view perbukitan, enak buat sore hari.","lat":-6.54093784,"lng":106.88550859,"street":"Jl. Swadaya","hours":"11.00–21.00","rating":null},{"slug":"bogor-raincake","name":"Bogor Raincake","area":"Kota Bogor","cat":"kuliner","blurb":"Kue oleh-oleh khas Bogor aneka rasa, lembut dan manis.","lat":-6.58182546,"lng":106.81617043,"street":"Jl. Achmad Sobana Jl. Bangbarung Raya No.05","hours":"07.00–22.00","rating":null}];
+var state={cat:"semua",q:"",limit:12};
+var PHOTOS={};
+document.querySelectorAll("#photoRegistry img[data-photo-slug]").forEach(function(im){PHOTOS[im.dataset.photoSlug]=im.getAttribute("src");});
+function photoUrl(p){return PHOTOS[p.slug]||("assets/"+p.slug+".webp");}
+var grid=document.getElementById("grid"),chips=document.getElementById("chips"),info=document.getElementById("resultInfo"),empty=document.getElementById("empty");
+document.getElementById("statTotal").textContent=PLACES.length;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function dirUrl(p){
+  var place={label:p.name,address:p.street||"",locality:(p.area||"")+", Bogor",region:"Jawa Barat",country:"Indonesia",lat:p.lat,lng:p.lng};
+  if(window.MapHelpers&&MapHelpers.mapsDirectionsUrl){var u=MapHelpers.mapsDirectionsUrl(place);if(u)return u;}
+  return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.name+", "+(p.street?p.street+", ":"")+(p.area||"")+", Bogor, Jawa Barat, Indonesia");
+}
+function metaHtml(p){
+  var bits=[];
+  if(p.hours)bits.push("<span>Jam buka <b>"+esc(p.hours)+" WIB</b></span>");
+  if(p.rating)bits.push("<span>Rating <b>"+String(p.rating).replace(".",",")+"/5</b></span>");
+  if(p.street)bits.push("<span>"+esc(p.street)+"</span>");
+  return bits.join("");
+}
+var PIN_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+var INFO_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.2V16"/><circle cx="12" cy="7.9" r="1.15" fill="currentColor" stroke="none"/></svg>';
+PLACES.forEach(function(p,i){
+  p._i=i;p._url=dirUrl(p);
+  var card=document.createElement("article");
+  card.className="card";card.id="card-"+p.slug;card.dataset.cat=p.cat;
+  card.dataset.search=(p.name+" "+p.area+" "+CATS[p.cat]+" "+p.blurb+" "+(p.street||"")).toLowerCase();
+  card.innerHTML=
+    '<button class="photo" type="button" data-detail="'+i+'" aria-label="Lihat detail '+esc(p.name)+'">'+
+      '<img data-src="'+esc(photoUrl(p))+'" alt="Foto pemandangan '+esc(p.name)+', '+esc(p.area)+'" width="1200" height="750" loading="lazy" decoding="async">'+
+      '<span class="badge">'+esc(CATS[p.cat])+'</span><span class="num">'+(i+1)+'</span>'+
+      '<span class="go-hint">'+INFO_ICO+'Ketuk foto untuk detail</span></button>'+
+    '<div class="card-body"><span class="area">'+esc(p.area)+'</span><h3><button class="name-btn" type="button" data-detail="'+i+'" aria-label="Lihat detail '+esc(p.name)+'">'+esc(p.name)+'</button></h3>'+
+    '<p class="blurb">'+esc(p.blurb)+'</p><div class="meta">'+metaHtml(p)+'</div>'+
+    '<div class="card-actions"><a class="btn-go" href="'+esc(p._url)+'" target="_blank" rel="noopener" aria-label="Buka arah ke '+esc(p.name)+' di Google Maps"><span class="btn-ico">'+PIN_ICO+'</span><span>Ke Lokasi di Google Maps</span><span aria-hidden="true">→</span></a></div></div>';
+  grid.appendChild(card);p._card=card;
+});
+var CAT_ICONS={
+  semua:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+  cafe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.8c-.8 1.2.8 1.8 0 3M12.5 2.8c-.8 1.2.8 1.8 0 3"/><path d="M4 9.5h13V14a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 11h1.2a2.8 2.8 0 0 1 0 5.6H17"/><path d="M3.5 21.5h15"/></svg>',
+  curug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3v13.5M19.5 3v13.5"/><path d="M9 3.5c-1 3.5 1 4.5 0 8M12 3.5c-1 3.5 1 4.5 0 8M15 3.5c-1 3.5 1 4.5 0 8"/><path d="M2.5 20c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/></svg>',
+  keluarga:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.4"/><path d="M3.2 20.5c.6-3.6 2.8-5.4 5.8-5.4s5.2 1.8 5.8 5.4"/><circle cx="17.2" cy="10" r="2.5"/><path d="M15.8 15.4c2.7-.4 4.6 1.4 5.2 5.1"/></svg>',
+  kuliner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5a8 8 0 0 1 16 0z"/><path d="M12 9.5V7.6"/><circle cx="12" cy="5.8" r="1.6"/><path d="M2.5 20.5h19"/></svg>',
+  santai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="6.5" r="3"/><path d="M2.5 20.5 8 13l4 4.5L15 14l6.5 6.5z"/></svg>'
+};
+Object.keys(CATS).forEach(function(key){
+  var n=key==="semua"?PLACES.length:PLACES.filter(function(p){return p.cat===key}).length;
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.dataset.cat=key;b.setAttribute("aria-pressed",key==="semua"?"true":"false");
+  b.setAttribute("aria-label","Kategori "+CATS[key]+", "+n+" tempat");
+  b.innerHTML='<span class="chip-ico" aria-hidden="true">'+CAT_ICONS[key]+'</span><span class="chip-label">'+esc(CATS[key])+'</span><span class="n">'+n+'</span>';
+  b.addEventListener("click",function(){state.cat=key;state.limit=12;apply();
+    var d=document.getElementById("daftar");
+    if(window.scrollY>d.getBoundingClientRect().top+window.scrollY-20)d.scrollIntoView({behavior:"smooth"});
+  });
+  chips.appendChild(b);
+});
+function apply(){
+  Array.prototype.forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.dataset.cat===state.cat?"true":"false")});
+  var shown=0,visible=0;
+  PLACES.forEach(function(p){
+    var ok=(state.cat==="semua"||p.cat===state.cat)&&(!state.q||p._card.dataset.search.indexOf(state.q)>-1);
+    if(ok){shown++;if(shown<=state.limit){visible++;p._card.style.display="";var im=p._card.querySelector("img[data-src]");if(im){im.src=im.dataset.src;im.removeAttribute("data-src");}}else{p._card.style.display="none";}}
+    else{p._card.style.display="none";}
+  });
+  info.textContent=shown+" tempat"+(state.cat!=="semua"?" · "+CATS[state.cat]:"");
+  empty.style.display=shown?"none":"block";
+  var more=document.getElementById("moreBtn");
+  if(shown>visible){more.hidden=false;more.textContent="Tampilkan lebih banyak ("+(shown-visible)+" lagi)";}
+  else{more.hidden=true;}
+}
+document.getElementById("moreBtn").addEventListener("click",function(){state.limit+=12;apply();});
+var search=document.getElementById("search");
+search.addEventListener("input",function(){state.q=search.value.trim().toLowerCase();state.limit=12;apply();});
+document.getElementById("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();state.q=search.value.trim().toLowerCase();apply();search.blur();
+  document.getElementById("daftar").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  state={cat:"semua",q:"",limit:12};search.value="";apply();
+});
+/* detail dialog */
+var dlg=document.getElementById("detail");
+grid.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-detail]");if(!btn)return;
+  var p=PLACES[Number(btn.dataset.detail)];
+  var img=document.getElementById("dlgPhoto");
+  img.src=photoUrl(p);img.alt="Foto pemandangan "+p.name+", "+p.area;
+  document.getElementById("dlgArea").textContent=CATS[p.cat]+" · "+p.area;
+  document.getElementById("dlgName").textContent=p.name;
+  document.getElementById("dlgBlurb").textContent=p.blurb;
+  document.getElementById("dlgMeta").innerHTML=metaHtml(p);
+  document.getElementById("dlgGo").href=p._url;
+  if(dlg.showModal)dlg.showModal();
+});
+document.getElementById("dlgClose").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+apply();
+
+/* navigasi bawah ala aplikasi HP */
+var tabBtns=document.querySelectorAll(".tabbar button");
+function setTab(name){tabBtns.forEach(function(b){b.setAttribute("aria-current",b.dataset.tab===name?"true":"false")})}
+tabBtns.forEach(function(b){b.addEventListener("click",function(){
+  var t=b.dataset.tab;setTab(t);
+  if(t==="beranda")window.scrollTo({top:0,behavior:"smooth"});
+  else if(t==="jelajah")document.getElementById("daftar").scrollIntoView({behavior:"smooth"});
+  else if(t==="peta")document.getElementById("peta").scrollIntoView({behavior:"smooth"});
+  else if(t==="cari"){window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){search.focus({preventScroll:true})},450);}
+})});
+var scrollTick=false;
+window.addEventListener("scroll",function(){
+  if(scrollTick)return;scrollTick=true;
+  requestAnimationFrame(function(){
+    scrollTick=false;
+    if(document.activeElement===search)return;
+    var y=window.scrollY+window.innerHeight*0.4;
+    var peta=document.getElementById("peta").getBoundingClientRect().top+window.scrollY;
+    var daftar=document.getElementById("daftar").getBoundingClientRect().top+window.scrollY;
+    setTab(y>=peta?"peta":y>=daftar?"jelajah":"beranda");
+  });
+},{passive:true});
+/* map: dimuat belakangan supaya daftar tempat tampil duluan di HP */
+var mapDone=false;
+function showFallback(){
+  if(mapDone)return;mapDone=true;
+  document.getElementById("map").style.display="none";
+  var fb=document.getElementById("mapFallback");
+  if(!fb.src)fb.src=fb.dataset.src;
+  fb.style.display="block";
+  document.getElementById("mapCredit").hidden=false;
+  document.getElementById("mapDesc").textContent="Pin merah menunjukkan sebaran 135 tempatnya, dari Kota Bogor, Sentul, Puncak, sampai kaki Gunung Salak.";
+}
+function mountInteractiveMap(){
+  if(mapDone)return;
+  try{
+    if(window.MapHelpers&&MapHelpers.mountMap){
+      mapDone=true;
+      MapHelpers.mountMap(document.getElementById("map"),{
+        places:PLACES.map(function(p){return{label:p.name,lat:p.lat,lng:p.lng}}),
+        baseStyle:window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",
+        marker:function(place,index,selected){return '<div class="pin'+(selected?" pin--on":"")+'"><span>'+(index+1)+'</span></div>'},
+        onSelectPlace:function(index){
+          if(index===null||index===undefined)return;
+          var p=PLACES[index];if(!p)return;
+          if(p._card.style.display==="none"){state={cat:"semua",q:"",limit:12};search.value="";apply();}
+          p._card.scrollIntoView({behavior:"smooth",block:"center"});
+          p._card.classList.add("flash");
+          setTimeout(function(){p._card.classList.remove("flash")},2200);
+        }
+      },function(){mapDone=false;showFallback();});
+    }else{showFallback();}
+  }catch(err){mapDone=false;showFallback();}
+}
+function loadMapAssets(){
+  var css=document.createElement("link");css.rel="stylesheet";css.href="assets/hatch-maps.css";document.head.appendChild(css);
+  var pending=2;
+  function step(ok){if(!ok){showFallback();return;}if(--pending===0)mountInteractiveMap();}
+  ["assets/hatch-maps.js","assets/map-helpers.js"].forEach(function(src){
+    var sc=document.createElement("script");sc.src=src;
+    sc.onload=function(){step(true)};sc.onerror=function(){step(false)};
+    document.body.appendChild(sc);
+  });
+  setTimeout(function(){
+    if(!document.querySelector("#map .pin")){mapDone=false;showFallback();}
+  },9000);
+}
+if("IntersectionObserver" in window){
+  var mapIO=new IntersectionObserver(function(entries){
+    if(entries.some(function(e){return e.isIntersecting})){mapIO.disconnect();loadMapAssets();}
+  },{rootMargin:"600px 0px"});
+  mapIO.observe(document.getElementById("peta"));
+}else{loadMapAssets();}
+</script>
+<noscript><section><h2>135 Tempat Wisata Bogor</h2><h3><a href="cafe-view-gunung/">Cafe View Gunung</a></h3><ul><li>Jatuh Hati Cafe &amp; Resto — Sentul</li><li>Pasir Angin PAS — Megamendung</li><li>Kopi Nako Kebon Jati — Megamendung</li><li>Kopi Daong — Pancawati, Caringin</li><li>Ngopi di Sawah — Gadog, Puncak</li><li>The Upper Clift Resort &amp; Cafe — Bojong Koneng, Sentul</li><li>Edensor Hills — Bojong Koneng, Sentul</li><li>Kopi Koneng Sentul — Sentul</li><li>Richie Garden Sentul — Bojong Koneng, Sentul</li><li>Sawah Segar Sentul — Sentul</li><li>Anthology Coffee and Tea — Danau Teratai, Sentul</li><li>Finch Coffee &amp; Kitchen — Sentul</li><li>De Boekit Coffee and Kitchen — Sentul</li><li>Highlanders Cafe — Bojong Koneng, Sentul</li><li>Alam Koneng Cafe &amp; Eat Hub — Bojong Koneng, Sentul</li><li>KM 0 Sentul — Bojong Koneng, Sentul</li><li>Marinos Cafe Sentul — Bojong Koneng, Sentul</li><li>Cafe Palemboko Sentul — Bojong Koneng, Sentul</li><li>Damar Langit — Puncak</li><li>Bavarian Haus Puncak — Puncak</li><li>Kopi Tubing Cafe &amp; Resto — Pamijahan</li><li>Teras Gadog — Megamendung, Puncak</li><li>Arimbi Coffee Cafe &amp; Resto — Cibogo, Puncak</li><li>Kanoopi Coffee and Eatery — Puncak</li><li>Kopi Nako Sentul City — Sentul</li><li>Sanubari Coffee &amp; Eatery Puncak — Puncak</li><li>Cafe Bukit Cengkeh — Sukamakmur, Jonggol</li></ul><h3><a href="curug-air-terjun/">Curug & Air Terjun</a></h3><ul><li>Curug Bidadari — Sentul</li><li>Curug Leuwi Hejo — Sentul / Jonggol</li><li>Curug Cilember — Cisarua, Puncak</li><li>Leuwi Lieuk — Sentul / Jonggol</li><li>Curug Cigamea — Pamijahan, Gunung Salak</li><li>Curug Luhur — Tenjolaya, Gunung Salak</li><li>Curug Nangka — Tamansari, Gunung Salak</li><li>Curug Ngumpet — Pamijahan, Gunung Salak</li><li>Curug Pangeran — Pamijahan, Gunung Salak</li><li>Curug Cikuluwung — Pamijahan, Gunung Salak</li><li>Curug Pasir Reungit — Pamijahan, Gunung Salak</li><li>Curug Seribu — Pamijahan, Gunung Salak</li><li>Curug Ratu — Pamijahan, Gunung Salak</li><li>Curug Cipamingkis — Sukamakmur, Jonggol</li><li>Curug Ciherang — Sukamakmur, Jonggol</li><li>Curug Country — Jonggol</li><li>Curug Panjang — Megamendung</li><li>Curug Naga — Megamendung</li><li>Curug Cibulao — Megamendung</li><li>Curug Leuwi Asih — Sentul</li><li>Curug Cibaliung — Sentul / Jonggol</li><li>Curug Putri Kencana — Sentul</li><li>Curug Kembar — Karangtengah, Sentul</li><li>Curug Cikawah — Pamijahan, Gunung Salak</li><li>Curug Ciparay — Pamijahan, Gunung Salak</li><li>Curug Cibeet Kampung Arca — Sukamakmur, Jonggol</li><li>Air Terjun Cihurang — Pamijahan, Gunung Salak</li></ul><h3><a href="wisata-keluarga/">Wisata Keluarga</a></h3><ul><li>Taman Safari Indonesia — Cisarua, Puncak</li><li>JungleLand Sentul — Sentul</li><li>Cimory Dairyland — Puncak</li><li>Nicole&#x27;s River Park — Puncak</li><li>The Jungle Waterpark — Kota Bogor</li><li>Taman Wisata Matahari — Cisarua, Puncak</li><li>MiniMania Taman Miniatur Dunia — Cisarua, Puncak</li><li>Kuntum Farmfield — Tajur, Kota Bogor</li><li>Kebun Durian Warso Farm — Cijeruk</li><li>The Highland Park Resort Bogor — Ciomas</li><li>Marcopolo Water Adventure — Kota Bogor</li><li>Taman Buah Mekarsari — Cileungsi</li><li>Water Kingdom Mekarsari — Cileungsi</li><li>Taman Budaya Sentul City — Sentul</li><li>Animalium BRIN — Cibinong</li><li>Museum Zoologi Bogor — Kota Bogor</li><li>Melrimba Garden — Cipanas, Puncak</li><li>Chevilly Resort and Camp — Ciawi</li><li>Cibalung Happy Land — Bogor Selatan</li><li>Tirta Sanita Hot Spring — Ciseeng</li><li>Nirvana Valley Resort — Puncak Dua, Jonggol</li><li>Taman Bunga Nusantara — Cipanas, Puncak</li><li>Little Venice Kota Bunga — Cipanas, Puncak</li><li>Kebun Raya Cibodas — Cibodas, Puncak</li><li>Telaga Kahuripan — Parung</li><li>The Ranch Puncak — Cisarua, Puncak</li><li>Taman Fathan Hambalang — Hambalang, Citeureup</li></ul><h3><a href="kuliner-bogor/">Kuliner</a></h3><ul><li>Soto Kuning Pak M. Yusuf — Suryakencana, Kota Bogor</li><li>Gurih 7 — Kota Bogor</li><li>De&#x27; Leuit — Kota Bogor</li><li>Bumi Aki — Kota Bogor</li><li>Ah Poong Sentul — Sentul</li><li>Asinan Sedap Gedung Dalam — Pajajaran, Kota Bogor</li><li>Cungkring Pak Jumat — Suryakencana, Kota Bogor</li><li>Ngohiang Gang Aut — Suryakencana, Kota Bogor</li><li>Warung Laksa Pak Inin — Cikaret, Kota Bogor</li><li>Toge Goreng H. Gebro — Pasar Anyar, Kota Bogor</li><li>Es Bir Kotjok Bogor Si Abah — Suryakencana, Kota Bogor</li><li>Martabak Air Mancur — Air Mancur, Kota Bogor</li><li>Roti Unyil Venus — Pajajaran, Kota Bogor</li><li>Lapis Bogor Sangkuriang — Kota Bogor</li><li>Macaroni Panggang — Kota Bogor</li><li>PIA Apple Pie — Kota Bogor</li><li>Soto Mie Pak Kumis — Suryakencana, Kota Bogor</li><li>Doclang Pak Odik — Dramaga</li><li>Kampoeng Koneng Sentul — Sentul</li><li>Kluwih Sunda Authentic — Bina Marga, Kota Bogor</li><li>Laksa Aut Mang Wahyu — Suryakencana, Kota Bogor</li><li>Bakso King Suryakencana — Suryakencana, Kota Bogor</li><li>Kedai Merah Roti Panas Suryakencana — Suryakencana, Kota Bogor</li><li>Sentra Kuliner Bogor — Bina Marga, Kota Bogor</li><li>Rumah Makan Saung Kuring — Suryakencana, Kota Bogor</li><li>SundaYuk! Restoran Sunda — Sentul</li><li>Bogor Raincake — Kota Bogor</li></ul><h3><a href="santai-pemandangan/">Santai & Pemandangan</a></h3><ul><li>Kebun Raya Bogor — Kota Bogor</li><li>Kebun Teh Gunung Mas — Puncak</li><li>Telaga Warna — Puncak</li><li>Situ Gede — Kota Bogor</li><li>Villa Khayangan — Sukamakmur, Jonggol</li><li>Wisata Alam Hambalang — Citeureup</li><li>Enchanting Valley — Puncak</li><li>Kampung Budaya Sindangbarang — Tamansari, Bogor</li><li>Alun-Alun Kota Bogor — Kota Bogor</li><li>Gunung Pancar — Sentul</li><li>Bukit Ciherang Panorama Alam Jonggol — Jonggol</li><li>Wisata Alam Bukit Pinus Cisalada — Sukamakmur, Jonggol</li><li>Danau Summarecon Bogor — Summarecon Bogor</li><li>Danau Tamansari Ciapus — Tamansari</li><li>Danau Situ Tunggilis — Cileungsi</li><li>Wisata Alam Situ Udik — Kabupaten Bogor</li><li>Museum Kepresidenan Balai Kirti — Kota Bogor</li><li>Taman Hutan Kota Bogor — Kota Bogor</li><li>Hutan Pinus Pasir Koja — Caringin</li><li>Wisata Paralayang Gantolle Puncak — Puncak</li><li>Sevillage Puncak — Ciloto, Puncak</li><li>Taman Khayalan — Kota Bogor</li><li>Kampung Labirin — Kota Bogor</li><li>Taman Kolam Cinta Bogor — Kabupaten Bogor</li><li>Museum Perjuangan Bogor — Kota Bogor</li><li>Pura Gunung Salak — Tamansari, Gunung Salak</li><li>Selasih Danau Bogor Raya — Danau Bogor Raya, Kota Bogor</li></ul></section></noscript></body>
+</html>
